@@ -8,6 +8,7 @@ packages/plugin/dist/*
 !packages/plugin/dist/client.github.js
 
 # Local tooling / agent state
+.deploy/
 .pi/
 .codegraph/
 .turbo/

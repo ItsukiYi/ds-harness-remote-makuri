@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { entryConfigSchema, normalizeServerUrl, resolveConfig } from '../src/config.js'
+import { DEFAULT_REMOTE_SERVER_URL, entryConfigSchema, normalizeServerUrl, resolveConfig } from '../src/config.js'
 
 describe('plugin config', () => {
   it('applies safe defaults', () => {
@@ -16,6 +16,7 @@ describe('plugin config', () => {
       codex: { enabled: false, binary: 'codex' },
       cursor: { enabled: false, binary: 'agent' },
     })
+    expect(normalizeServerUrl(DEFAULT_REMOTE_SERVER_URL)).toBe('https://remote.makuri.tech')
     expect(resolveConfig({}, { DSH_REMOTE_TERMINAL_ENABLED: 'false' }).terminal.enabled).toBe(false)
     expect(resolveConfig({ sidebar: { entry: 'standard' } }, {}).sidebar.entry).toBe('standard')
   })

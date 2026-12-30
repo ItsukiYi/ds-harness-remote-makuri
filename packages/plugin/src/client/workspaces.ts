@@ -10,6 +10,7 @@ import QRCode from 'qrcode'
 import type { Translate } from '../client-locale.js'
 import type { OAuthProviderInfo } from '../server-api.js'
 import { DEFAULT_SIDEBAR_ENTRY, type SidebarEntryStyle } from '../sidebar-entry.js'
+import { DEFAULT_REMOTE_SERVER_URL } from '../server-default.js'
 import type { StatusFeed } from '../status-stream.js'
 import { compareVersions } from '../version-compare.js'
 import { backendWorkspaceIcon, customWorkspaceIcon } from './icons.js'
@@ -1794,13 +1795,13 @@ export function createRemoteWorkspaceAction(React: ClientReact, portal?: PortalR
                       React.createElement('button', {
                         type: 'button', disabled: busy || savingServer,
                         onClick: () => {
-                          setLoginServerUrl(status?.serverUrl ?? hostedServerUrl)
+                          setLoginServerUrl(status?.serverUrl ?? DEFAULT_REMOTE_SERVER_URL)
                           setEditingServer(false)
                         },
                       }, t('cancelServiceAddressEdit')),
                       React.createElement('button', {
                         type: 'button', disabled: busy || savingServer,
-                        onClick: () => { resetLoginFlow(); setLoginServerUrl(hostedServerUrl); void saveLoginServer(hostedServerUrl) },
+                        onClick: () => { resetLoginFlow(); setLoginServerUrl(DEFAULT_REMOTE_SERVER_URL); void saveLoginServer(DEFAULT_REMOTE_SERVER_URL) },
                       }, t('restoreDefaultServiceAddress'))))
                   : React.createElement(React.Fragment, null,
                     React.createElement('a', {

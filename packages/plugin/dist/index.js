@@ -76934,8 +76934,10 @@ var RemoteRpcPolicy = class {
   }
 };
 
+// packages/plugin/src/server-default.ts
+var DEFAULT_REMOTE_SERVER_URL = "https://remote.makuri.tech";
+
 // packages/plugin/src/config.ts
-var DEFAULT_REMOTE_SERVER_URL = "https://dsh.r2049.cn";
 var DEFAULT_DETACHED_APPROVAL_GRACE_SEC = 300;
 var MAX_DETACHED_APPROVAL_GRACE_SEC = 600;
 function clampDetachedApprovalGraceSec(value) {

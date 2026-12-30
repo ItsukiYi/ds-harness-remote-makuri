@@ -15,6 +15,7 @@ import type { RemoteRpcPlugin } from '../remote-rpc-plugins.js'
 import { BOT_ENDPOINT } from '../plugin-http-policy.js'
 import { MAX_ADDITIONAL_REMOTE_RPC_ENDPOINTS } from '../remote-rpc-limits.js'
 import { DEFAULT_SIDEBAR_ENTRY, type SidebarEntryStyle } from '../sidebar-entry.js'
+import { DEFAULT_REMOTE_SERVER_URL } from '../server-default.js'
 import type { StatusFeed } from '../status-stream.js'
 import {
   connectionErrorMessage,
@@ -202,7 +203,7 @@ export function createRemotePluginOptions(React: ClientReact, portal?: PortalRen
     const applyView = (view: PluginSettingsView, updateAssociations = true): void => {
       setError(current => current instanceof ControlRouteUnavailableError ? undefined : current)
       setSettingsView(view)
-      if (!serverDraftEdited.current) setServerUrl(view.config.serverUrl ?? 'https://dsh.r2049.cn')
+      if (!serverDraftEdited.current) setServerUrl(view.config.serverUrl ?? DEFAULT_REMOTE_SERVER_URL)
       setTerminalEnabled(view.config.terminal?.enabled ?? true)
       setDebugLogging(view.config.logLevel === 'debug')
       const nextRemoteToolsEnabled = view.config.remoteTools?.enabled !== false
@@ -478,7 +479,7 @@ export function createRemotePluginOptions(React: ClientReact, portal?: PortalRen
       try {
         const result = await props.control<PluginConfigureResult>('settings.configure', {
           role: 'client',
-          serverUrl: serverUrl.trim() || 'https://dsh.r2049.cn',
+          serverUrl: serverUrl.trim() || DEFAULT_REMOTE_SERVER_URL,
           email: loginEmail.trim(),
           password: loginPassword,
           verification: verification.verification,
@@ -1581,13 +1582,13 @@ export function createRemotePluginOptions(React: ClientReact, portal?: PortalRen
                         type: 'button', disabled: busy || savingServer || !writable,
                         onClick: () => {
                           serverDraftEdited.current = false
-                          setServerUrl(savedServerUrl ?? 'https://dsh.r2049.cn')
+                          setServerUrl(savedServerUrl ?? DEFAULT_REMOTE_SERVER_URL)
                           setEditingServer(false)
                         },
                       }, t('cancelServiceAddressEdit')),
                       React.createElement('button', {
                         type: 'button', disabled: busy || savingServer || !writable,
-                        onClick: () => { serverDraftEdited.current = true; setServerUrl('https://dsh.r2049.cn'); void saveLoginServer('https://dsh.r2049.cn') },
+                        onClick: () => { serverDraftEdited.current = true; setServerUrl(DEFAULT_REMOTE_SERVER_URL); void saveLoginServer(DEFAULT_REMOTE_SERVER_URL) },
                       }, t('restoreDefaultServiceAddress'))))
                   : React.createElement(React.Fragment, null,
                     React.createElement('a', {

@@ -5717,6 +5717,10 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
   init_page_globals();
   var DEFAULT_SIDEBAR_ENTRY = "compact";
 
+  // packages/plugin/src/server-default.ts
+  init_page_globals();
+  var DEFAULT_REMOTE_SERVER_URL = "https://remote.makuri.tech";
+
   // packages/plugin/src/client/settings.ts
   var ACP_CHECK_MIN_VISIBLE_MS = 750, acpCheckStatuses = {
     checking: { cls: "isChecking", label: "checkingAcp" },
@@ -5758,7 +5762,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
       let applyAssociations = (view) => {
         setAssociations(view.associations ?? (view.association === void 0 ? {} : { host: view.association }));
       }, applyView = (view, updateAssociations = !0) => {
-        setError((current) => current instanceof ControlRouteUnavailableError ? void 0 : current), setSettingsView(view), serverDraftEdited.current || setServerUrl(view.config.serverUrl ?? "https://dsh.r2049.cn"), setTerminalEnabled(view.config.terminal?.enabled ?? !0), setDebugLogging(view.config.logLevel === "debug");
+        setError((current) => current instanceof ControlRouteUnavailableError ? void 0 : current), setSettingsView(view), serverDraftEdited.current || setServerUrl(view.config.serverUrl ?? DEFAULT_REMOTE_SERVER_URL), setTerminalEnabled(view.config.terminal?.enabled ?? !0), setDebugLogging(view.config.logLevel === "debug");
         let nextRemoteToolsEnabled = view.config.remoteTools?.enabled !== !1;
         setRemoteToolsEnabled(nextRemoteToolsEnabled), props.remoteTools?.publish(nextRemoteToolsEnabled);
         let nextRemoteRpcAllowlist = view.config.remoteRpcAllowlist ?? [];
@@ -5904,7 +5908,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
           try {
             let result = await props.control("settings.configure", {
               role: "client",
-              serverUrl: serverUrl.trim() || "https://dsh.r2049.cn",
+              serverUrl: serverUrl.trim() || DEFAULT_REMOTE_SERVER_URL,
               email: loginEmail.trim(),
               password: loginPassword,
               verification: verification.verification
@@ -7018,14 +7022,14 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
                 type: "button",
                 disabled: busy || savingServer || !writable,
                 onClick: () => {
-                  serverDraftEdited.current = !1, setServerUrl(savedServerUrl ?? "https://dsh.r2049.cn"), setEditingServer(!1);
+                  serverDraftEdited.current = !1, setServerUrl(savedServerUrl ?? DEFAULT_REMOTE_SERVER_URL), setEditingServer(!1);
                 }
               }, t("cancelServiceAddressEdit")),
               React.createElement("button", {
                 type: "button",
                 disabled: busy || savingServer || !writable,
                 onClick: () => {
-                  serverDraftEdited.current = !0, setServerUrl("https://dsh.r2049.cn"), saveLoginServer("https://dsh.r2049.cn");
+                  serverDraftEdited.current = !0, setServerUrl(DEFAULT_REMOTE_SERVER_URL), saveLoginServer(DEFAULT_REMOTE_SERVER_URL);
                 }
               }, t("restoreDefaultServiceAddress"))
             )
@@ -9875,14 +9879,14 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
                         type: "button",
                         disabled: busy || savingServer,
                         onClick: () => {
-                          setLoginServerUrl(status?.serverUrl ?? hostedServerUrl), setEditingServer(!1);
+                          setLoginServerUrl(status?.serverUrl ?? DEFAULT_REMOTE_SERVER_URL), setEditingServer(!1);
                         }
                       }, t("cancelServiceAddressEdit")),
                       React.createElement("button", {
                         type: "button",
                         disabled: busy || savingServer,
                         onClick: () => {
-                          resetLoginFlow(), setLoginServerUrl(hostedServerUrl), saveLoginServer(hostedServerUrl);
+                          resetLoginFlow(), setLoginServerUrl(DEFAULT_REMOTE_SERVER_URL), saveLoginServer(DEFAULT_REMOTE_SERVER_URL);
                         }
                       }, t("restoreDefaultServiceAddress"))
                     )
