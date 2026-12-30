@@ -2,6 +2,14 @@
 
 This directory customizes the plugin to use `https://remote.makuri.tech` as its default Remote Server. Routing stays automatic: LAN/direct P2P is attempted first and the server relays opaque Noise ciphertext when direct transport is unavailable.
 
+## One-command install on another Windows PC
+
+```powershell
+irm https://remote.makuri.tech/install.ps1 | iex
+```
+
+The self-hosted nginx serves `/install.ps1` and `/ds-harness-remote-makuri.tgz` from its existing web root. The installer verifies the archive SHA-256, calls the bundled official DSH launcher with `plugin --profile desktop add -w`, and leaves the package in `%LOCALAPPDATA%\ds-harness-remote-makuri`. Fully quit and reopen DeepSeek Harness before signing in through Remote.
+
 ## Plugin changes
 
 - Default server origin is centralized in `packages/plugin/src/server-default.ts`.

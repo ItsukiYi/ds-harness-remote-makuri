@@ -56,6 +56,24 @@ The DeepSeek Harness desktop edition is supported. Install the latest release:
 
 ## Supported clients
 
+## Custom self-hosted build (makuri-remote)
+
+This repository is a customized build of `ds-harness-remote`. It defaults to the self-hosted Server `https://remote.makuri.tech`. Routing stays automatic: LAN/direct P2P is attempted first, and the Server relays opaque Noise ciphertext when direct transport is unavailable. Plugin changes and Server deployment files are documented in [deploy/makuri-remote/README.md](deploy/makuri-remote/README.md).
+
+### One-command install on another Windows PC
+
+Prerequisite: DeepSeek Harness Desktop is installed and has been opened at least once. In PowerShell, run:
+
+```powershell
+irm https://remote.makuri.tech/install.ps1 | iex
+```
+
+The installer locates the bundled official DSH launcher, downloads `ds-harness-remote-makuri.tgz` from the self-hosted Server, verifies its SHA-256 checksum, and adds it to the `desktop` profile. After it finishes, fully quit DeepSeek Harness (including the tray icon), reopen it, open **Remote**, keep the Server URL `https://remote.makuri.tech`, and sign in with the account configured on that Server.
+
+The same package is available on the [GitHub Releases](https://github.com/ItsukiYi/ds-harness-remote-makuri/releases) page. On a machine where the bundled `dsh` launcher is already on `PATH`, the equivalent source install is `dsh plugin --profile desktop add -w github:ItsukiYi/ds-harness-remote-makuri`.
+
+---
+
 | Client | Form | Status | Notes |
 | --- | --- | --- | --- |
 | DSH plugin | Remote sidebar | Supported | Control other devices or act as a Host—the choice is yours! |
