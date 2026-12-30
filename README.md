@@ -60,17 +60,24 @@ The DeepSeek Harness desktop edition is supported. Install the latest release:
 
 This repository is a customized build of `ds-harness-remote`. It defaults to the self-hosted Server `https://remote.makuri.tech`. Routing stays automatic: LAN/direct P2P is attempted first, and the Server relays opaque Noise ciphertext when direct transport is unavailable. Plugin changes and Server deployment files are documented in [deploy/makuri-remote/README.md](deploy/makuri-remote/README.md).
 
-### One-command install on another Windows PC
+### Install with DSH's built-in plugin manager (recommended)
 
-Prerequisite: DeepSeek Harness Desktop is installed, has been opened once to initialize its profile, and is now fully quit (including the tray icon). In PowerShell, run:
+On another Windows PC, open DeepSeek Harness Desktop, go to **Plugins -> Add plugin** (Chinese UI: **插件 -> 添加插件**), and enter either address:
+
+- GitHub repository: `https://github.com/ItsukiYi/ds-harness-remote-makuri`
+- Direct package URL (use this if GitHub is slow or unreachable): `https://remote.makuri.tech/ds-harness-remote-makuri.tgz`
+
+Click **Install**. If DSH asks you to enable the plugin or restart, accept and then fully quit and reopen DeepSeek Harness (including the tray icon). Open **Remote**, keep the Server URL `https://remote.makuri.tech`, and sign in with the account configured on that Server. If another `ds-harness-remote` package is already installed in that profile, uninstall it first so the built-in manager does not report it as already installed.
+
+### Optional PowerShell one-command install
+
+The custom installer performs the same installation automatically. DeepSeek Harness Desktop must already be installed, opened once to initialize its profile, and fully quit (including the tray icon). In PowerShell, run:
 
 ```powershell
 irm https://remote.makuri.tech/install.ps1 | iex
 ```
 
-The installer locates the bundled official DSH launcher, downloads `ds-harness-remote-makuri.tgz` from the self-hosted Server, verifies its SHA-256 checksum, and adds it to the `desktop` profile. After it finishes, fully quit DeepSeek Harness (including the tray icon), reopen it, open **Remote**, keep the Server URL `https://remote.makuri.tech`, and sign in with the account configured on that Server.
-
-The same package is available on the [GitHub Releases](https://github.com/ItsukiYi/ds-harness-remote-makuri/releases) page. On a machine where the bundled `dsh` launcher is already on `PATH`, the equivalent source install is `dsh plugin --profile desktop add -w github:ItsukiYi/ds-harness-remote-makuri`.
+The same files are attached to the [GitHub Releases](https://github.com/ItsukiYi/ds-harness-remote-makuri/releases) page.
 
 ---
 

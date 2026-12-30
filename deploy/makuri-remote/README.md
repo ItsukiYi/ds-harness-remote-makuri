@@ -2,7 +2,11 @@
 
 This directory customizes the plugin to use `https://remote.makuri.tech` as its default Remote Server. Routing stays automatic: LAN/direct P2P is attempted first and the server relays opaque Noise ciphertext when direct transport is unavailable.
 
-## One-command install on another Windows PC
+## Install on another Windows PC
+
+Recommended: use DSH's built-in **Plugins -> Add plugin** and enter `https://github.com/ItsukiYi/ds-harness-remote-makuri` (or the direct package URL `https://remote.makuri.tech/ds-harness-remote-makuri.tgz` when GitHub is slow).
+
+Optional one-command installer:
 
 ```powershell
 irm https://remote.makuri.tech/install.ps1 | iex
