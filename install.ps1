@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
-$PackageSha256 = '251353ca475ef9a85b2a27f8ebcb9166965886fac8bce96d33e11d3881d77352'
+$PackageSha256 = 'aaa1e14b8fa7efc01e065eaeb917b86819a5c240909c783d1f3b2edc21c27a4a'
 
 function Find-DshLauncher {
   $candidates = New-Object System.Collections.Generic.List[string]
@@ -119,6 +119,18 @@ if (-not $launcherPath) {
 }
 Write-Host "[ds-harness-remote] Using DSH launcher: $launcherPath"
 
+$dshHome = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $HOME '.dsh' }
+if ($DshProfile -eq 'desktop') {
+  $desktopProfileDir = Join-Path $dshHome 'profiles\desktop'
+  if (-not (Test-Path -LiteralPath $desktopProfileDir -PathType Container)) {
+    throw 'DeepSeek Harness Desktop has not been initialized yet. Open it once, fully quit it (including the tray icon), then run the installer again.'
+  }
+  $desktopProcesses = Get-CimInstance Win32_Process -Filter "Name = 'DeepSeek Harness.exe'" -ErrorAction SilentlyContinue
+  if ($desktopProcesses) {
+    throw 'DeepSeek Harness Desktop is still running. Fully quit it (including the tray icon), then run the installer again.'
+  }
+}
+
 $installDir = Join-Path $env:LOCALAPPDATA 'ds-harness-remote-makuri'
 New-Item -ItemType Directory -Path $installDir -Force | Out-Null
 $packagePath = Join-Path $installDir 'ds-harness-remote-makuri.tgz'
@@ -139,7 +151,6 @@ if ($LASTEXITCODE -ne 0) {
   throw "DSH plugin installation failed with exit code $LASTEXITCODE."
 }
 
-$dshHome = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $HOME '.dsh' }
 $installedManifest = Join-Path $dshHome ("profiles\$DshProfile\node_modules\ds-harness-remote\package.json")
 if (-not (Test-Path -LiteralPath $installedManifest -PathType Leaf)) {
   Write-Warning "The DSH command finished, but $installedManifest was not found. Check the profile output above."

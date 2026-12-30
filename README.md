@@ -62,7 +62,7 @@ This repository is a customized build of `ds-harness-remote`. It defaults to the
 
 ### One-command install on another Windows PC
 
-Prerequisite: DeepSeek Harness Desktop is installed and has been opened at least once. In PowerShell, run:
+Prerequisite: DeepSeek Harness Desktop is installed, has been opened once to initialize its profile, and is now fully quit (including the tray icon). In PowerShell, run:
 
 ```powershell
 irm https://remote.makuri.tech/install.ps1 | iex

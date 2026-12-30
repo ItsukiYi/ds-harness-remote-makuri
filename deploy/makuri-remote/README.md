@@ -8,7 +8,7 @@ This directory customizes the plugin to use `https://remote.makuri.tech` as its 
 irm https://remote.makuri.tech/install.ps1 | iex
 ```
 
-The self-hosted nginx serves `/install.ps1` and `/ds-harness-remote-makuri.tgz` from its existing web root. The installer verifies the archive SHA-256, calls the bundled official DSH launcher with `plugin --profile desktop add -w`, and leaves the package in `%LOCALAPPDATA%\ds-harness-remote-makuri`. Fully quit and reopen DeepSeek Harness before signing in through Remote.
+The self-hosted nginx serves `/install.ps1` and `/ds-harness-remote-makuri.tgz` from its existing web root. Before running it, open DeepSeek Harness Desktop once to initialize its profile, then fully quit it (including the tray icon). The installer verifies the archive SHA-256, calls the bundled official DSH launcher with `plugin --profile desktop add -w`, and leaves the package in `%LOCALAPPDATA%\ds-harness-remote-makuri`. Reopen DeepSeek Harness and sign in through Remote.
 
 ## Plugin changes
 
